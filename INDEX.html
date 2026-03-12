@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Ticket Booking</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background: #2c3e50;
+      color: white;
+    }
+
+    .movie-slider {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .movie-slider img {
+      height: 200px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .login-buttons {
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .login-buttons a {
+      padding: 12px 24px;
+      background-color: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-buttons a:hover {
+      background-color: #2c80b4;
+    }
+
+    section.events {
+      padding: 40px;
+      background: white;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .event-card {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      width: 250px;
+      text-align: center;
+    }
+
+    .event-card h3 {
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .event-card p {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎬 Welcome to Movie Ticket Booking</h1>
+
+    <!-- Movie Slider Section -->
+    <div class="movie-slider">
+      <img src="https://media5.bollywoodhungama.in/wp-content/uploads/2016/03/60874114.jpg" alt="Om Shanti Om" width="250" height="150">
+      <img src="https://resizing.flixster.com/rHz1MG8hdeV7DiLlBFuo0ulvvV0=/fit-in/705x460/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p10951643_v_h9_ae.jpg" alt="Entertainment" width="300" height="200">
+      <img src="https://m.media-amazon.com/images/M/MV5BMDcwZDJhOGQtNWI5NS00MmI3LWFkYjMtNTY3OGUxMjgwMjZiXkEyXkFqcGc@._V1_.jpg" alt="Me Hu Na" width="300" height="200">
+      <img src="https://images7.alphacoders.com/128/thumb-1920-1286936.jpg" alt="Fidaa" width="300" height="200">
+      <img src="https://i1.sndcdn.com/artworks-000659010517-7r9tjj-t1080x1080.jpg" alt="Geeta Govinda" width="250" height="150">
+    </div>
+
+    <!-- Login Buttons -->
+    <div class="login-buttons">
+      <a href="user_login.html">User Login</a>
+      <a href="admin_login.html">Admin Login</a>
+    </div>
+  </header>
+
+  <!-- Event Display Section -->
+  <section class="events">
+    <h2 style="text-align:center;">🎟 Available Events</h2>
+    <div class="card-container" id="event-cards">
+      <!-- Event cards injected by JavaScript -->
+    </div>
+  </section>
+
+  <!-- Script to load event data -->
+  <script>
+    const events = [
+      { id: 201, name: 'OM SHANTI OM', date: '2028-09-25', time: '09:00 AM', location: 'ENTERTAINMENT PARADISE' },
+      { id: 202, name: 'ENTERTAINMENT', date: '2020-08-25', time: '03:00 AM', location: 'RAJ MANDIR' },
+      { id: 203, name: 'ME HU NA', date: '2005-04-25', time: '06:00 AM', location: 'CINEPLEX' },
+      { id: 204, name: 'FIDA', date: '2025-08-25', time: '01:00 AM', location: 'GOURAV TOWER' },
+      { id: 205, name: 'GEETA GOVINDA', date: '2025-01-25', time: '03:00 AM', location: 'WTP' },
+    ];
+
+    const eventContainer = document.getElementById('event-cards');
+    events.forEach(event => {
+      const card = document.createElement('div');
+      card.className = 'event-card';
+      card.innerHTML = `
+        <h3>${event.name}</h3>
+        <p><strong>Date:</strong> ${event.date}</p>
+        <p><strong>Time:</strong> ${event.time}</p>
+        <p><strong>Location:</strong> ${event.location}</p>
+      `;
+      eventContainer.appendChild(card);
+    });
+  </script>
+</body>
+</html>
